@@ -1,5 +1,9 @@
-scripts de creación de tablas e inserción de datos (o instrucciones de carga del dataset)
-  
+--scripts de creación de tablas e inserción de datos (o instrucciones de carga del dataset)
+
+-- ==========================================
+-- CREACIÓN DE BASE DE DATO Y TABLAS
+-- ==========================================
+
 --1) Crear la base de datos
 create database capstone_project;
 
@@ -39,7 +43,9 @@ monto numeric(10,2),
 fecha_pago date,
 medio_pago varchar(20));
 
---Carga inicial de datos--
+-- ==========================================
+-- CARGA DE DATOS
+-- ==========================================
 --1) Insercción de datos para la tabla sucursal 
 INSERT INTO sucursal (nombre, direccion, telefono) VALUES
 ('Sede Centro', 'Av. Corrientes 1250', '1145001001'),
