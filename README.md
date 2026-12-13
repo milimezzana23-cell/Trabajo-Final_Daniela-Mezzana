@@ -32,3 +32,12 @@ El script `estructura.sql` crea la base de datos `capstone_project` y define las
 2. Crear la base de datos `capstone_project`.
 3. Crear tablas y cargar datos:  abrir el archivo `estructura.sql`, asegurarse de que la conexión activa esté apuntando a la base `capstone_project` y ejecutar primero los `CREATE TABLE` y luego el bloque de `INSERT INTO` (en el orden de las tablas: `sucursal`, `plan`, `entrenador`, `socio` y `pago`, para respetar las claves foráneas).
 4. Abrir `analisis.sql` conectado a `capstone_project` y ejecutar las consultas de limpieza y análisis.
+
+## Limpieza y tratamiento de nulos
+
+El dataset presenta valores `NULL` en distintas columnas y tablas. En lugar de forzar una limpieza total o borrar registros incompletos, se aplicó un criterio selectivo orientado a las necesidades operativas y de análisis:
+
+- Fechas de alta (`socio`):se filtran los registros con `fecha_alta IS NOT NULL` cuando se necesita analizar antigüedad con fechas confirmadas, evitando sesgos por altas sin registrar.
+- Planes sin precio (`plan`):se identifican los planes con `precio IS NULL` para detectar ofertas aún no tarifadas antes de lanzar acciones comerciales.
+- Simulación de promoción (`plan`): se calcula el descuento del 10 % utilizando `COALESCE` para evaluar en qué planes conviene aplicarlo.
+- Datos de contacto y ubicación (`sucursal`):se utiliza `COALESCE` para resolver el envío de merchandising priorizando el teléfono, luego la dirección y marcando explícitamente las sedes sin información disponible.
