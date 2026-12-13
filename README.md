@@ -28,5 +28,7 @@ El script `estructura.sql` crea la base de datos `capstone_project` y define las
 -Fechas: definidas con tipo `DATE` (`fecha_alta` en `socio` y `fecha_pago` en `pago`).
 
 ### Cómo ejecutarlo en PostgreSQL con DBeaver
-1. Conectarse al servidor de **PostgreSQL** desde **DBeaver**, crear la base de datos `capstone_project` y ejecutar `estructura.sql` para generar las tablas y cargar los datos.
-2. Abrir `analisis.sql` conectado a `capstone_project` y ejecutar las consultas de limpieza y análisis.
+1. Conectarse al servidor de **PostgreSQL** desde **DBeaver**
+2. Crear la base de datos `capstone_project`.
+3. Crear tablas y cargar datos:  abrir el archivo `estructura.sql`, asegurarse de que la conexión activa esté apuntando a la base `capstone_project` y ejecutar primero los `CREATE TABLE` y luego el bloque de `INSERT INTO` (en el orden de las tablas: `sucursal`, `plan`, `entrenador`, `socio` y `pago`, para respetar las claves foráneas).
+4. Abrir `analisis.sql` conectado a `capstone_project` y ejecutar las consultas de limpieza y análisis.
