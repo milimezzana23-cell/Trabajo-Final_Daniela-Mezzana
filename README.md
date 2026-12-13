@@ -33,7 +33,7 @@ El script `estructura.sql` crea la base de datos `capstone_project` y define las
 3. Crear tablas y cargar datos:  abrir el archivo `estructura.sql`, asegurarse de que la conexión activa esté apuntando a la base `capstone_project` y ejecutar primero los `CREATE TABLE` y luego el bloque de `INSERT INTO` (en el orden de las tablas: `sucursal`, `plan`, `entrenador`, `socio` y `pago`, para respetar las claves foráneas).
 4. Abrir `analisis.sql` conectado a `capstone_project` y ejecutar las consultas de limpieza y análisis.
 
-## Limpieza y tratamiento de nulos
+## Limpieza de datos
 
 El dataset presenta valores `NULL` en distintas columnas y tablas. En lugar de forzar una limpieza total o borrar registros incompletos, se aplicó un criterio selectivo orientado a las necesidades operativas y de análisis:
 
@@ -42,7 +42,7 @@ El dataset presenta valores `NULL` en distintas columnas y tablas. En lugar de f
 - Simulación de promoción (`plan`): se calcula el descuento del 10 % utilizando `COALESCE` para evaluar en qué planes conviene aplicarlo.
 - Datos de contacto y ubicación (`sucursal`):se utiliza `COALESCE` para resolver el envío de merchandising priorizando el teléfono, luego la dirección y marcando explícitamente las sedes sin información disponible.
 
-  ## Análisis exploratorio de datos
+  ## Análisis de datos
 
 Para responder a las necesidades comerciales y de gestión de la cadena, se desarrollaron tres consultas analíticas en `analisis.sql`:
 
@@ -53,8 +53,6 @@ Para responder a las necesidades comerciales y de gestión de la cadena, se desa
 
 ## Hallazgos principales
 
-A partir de las consultas de análisis realizadas sobre `capstone_project`, se destacan los siguientes puntos clave para el negocio:
-
-- **Concentración de facturación en socios de mayor gasto (Consulta 1):** los 5 socios con mayor gasto acumulado aportan `[completar monto o %]` del total analizado, concentrados principalmente en las sedes `[completar sedes]` y planes `[completar planes]`. Esto permite priorizar acciones de fidelización y beneficios de retención sobre los clientes de mayor valor.
-- **Evolución de ingresos trimestrales por sede (Consulta 2):** al agrupar los pagos por trimestre (`DATE_TRUNC('quarter', fecha_pago)`), se observa que los ingresos se concentran en `[completar trimestre/s]` y que `[completar sucursal/es líder/es]` lidera/n la recaudación, mientras que otras sedes muestran un aporte menor o más irregular. Esto ayuda a evaluar el rendimiento de cada sede y detectar oportunidades de impulso comercial.
-- **Preferencia de planes de suscripción (Consulta 3):** al rankear los planes según la cantidad de socios inscriptos (`RANK()`), el plan `[completar plan N° 1]` ocupa el primer puesto con `[completar cantidad]` socios, seguido por `[completar siguientes planes]`. Esto muestra qué modalidades tienen mayor aceptación en la cadena y orienta dónde enfocar promociones o disponibilidad de cupos.
+- Socios de mayor gasto (Consulta 1):los 5 socios con mayor facturación (liderados por Diego Molina con $98.000 y Darío Peralta con $95.000) pertenecen a planes de mayor valor o duración (*Plan Trimestral*, *Plan Familiar* y *Plan Duo Mensual*). Esto muestra que el mayor ingreso por cliente proviene de membresías grupales o de varios meses, ideales para enfocar beneficios de fidelización.
+- Ingresos trimestrales por sede (Consulta 2): en el 1.º trimestre la recaudación suma **$303.000** con *Sede Belgrano* ($98.000) y *Sede Centro* ($80.000) a la cabeza mientras que en el 2.º trimestre asciende a **$311.500** repartidos en más sedes, lideradas por *Sede San Telmo* ($95.000) y *Sede Nuñez* ($68.000). Comparar por trimestre permite ver qué sedes concentran la facturación y dónde conviene reforzar la actividad comercial.
+- Planes más elegidos (Consulta 3): el *Pase Libre Mensual* es el plan más elegido de la cadena, consolidándose como el producto principal para captar nuevos socios.
