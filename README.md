@@ -41,3 +41,20 @@ El dataset presenta valores `NULL` en distintas columnas y tablas. En lugar de f
 - Planes sin precio (`plan`):se identifican los planes con `precio IS NULL` para detectar ofertas aún no tarifadas antes de lanzar acciones comerciales.
 - Simulación de promoción (`plan`): se calcula el descuento del 10 % utilizando `COALESCE` para evaluar en qué planes conviene aplicarlo.
 - Datos de contacto y ubicación (`sucursal`):se utiliza `COALESCE` para resolver el envío de merchandising priorizando el teléfono, luego la dirección y marcando explícitamente las sedes sin información disponible.
+
+  ## Análisis exploratorio de datos
+
+Para responder a las necesidades comerciales y de gestión de la cadena, se desarrollaron tres consultas analíticas en `analisis.sql`:
+
+- Top 5 socios por gasto total: identifica a los clientes con mayor facturación acumulada junto con su sede y plan vigente, considerando únicamente pagos con monto válido para orientar acciones de fidelización y retención.
+- Ingresos trimestrales por sucursal: agrupa la recaudación de cada sede por trimestre calendario, filtrando pagos con fecha confirmada para comparar el desempeño entre sucursales a lo largo del tiempo.
+  Cabe aclarar que el resultado expresa cada período con su fecha de inicio (`2026-01-01` corresponde al 1.º trimestre enero–marzo, y `2026-04-01` al 2.º trimestre abril–junio).
+- Ranking de planes por cantidad de socios: ordena los planes según su volumen de inscriptos mediante una función de ventana, evaluando los planes con socios activos asignados para detectar las membresías más elegidas en toda la cadena.
+
+## Hallazgos principales
+
+A partir de las consultas de análisis realizadas sobre `capstone_project`, se destacan los siguientes puntos clave para el negocio:
+
+- **Concentración de facturación en socios de mayor gasto (Consulta 1):** los 5 socios con mayor gasto acumulado aportan `[completar monto o %]` del total analizado, concentrados principalmente en las sedes `[completar sedes]` y planes `[completar planes]`. Esto permite priorizar acciones de fidelización y beneficios de retención sobre los clientes de mayor valor.
+- **Evolución de ingresos trimestrales por sede (Consulta 2):** al agrupar los pagos por trimestre (`DATE_TRUNC('quarter', fecha_pago)`), se observa que los ingresos se concentran en `[completar trimestre/s]` y que `[completar sucursal/es líder/es]` lidera/n la recaudación, mientras que otras sedes muestran un aporte menor o más irregular. Esto ayuda a evaluar el rendimiento de cada sede y detectar oportunidades de impulso comercial.
+- **Preferencia de planes de suscripción (Consulta 3):** al rankear los planes según la cantidad de socios inscriptos (`RANK()`), el plan `[completar plan N° 1]` ocupa el primer puesto con `[completar cantidad]` socios, seguido por `[completar siguientes planes]`. Esto muestra qué modalidades tienen mayor aceptación en la cadena y orienta dónde enfocar promociones o disponibilidad de cupos.
